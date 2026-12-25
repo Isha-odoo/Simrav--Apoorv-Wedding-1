@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simran & Apoorv · Written in the Stars</title><meta name="claude:search" content="Interactive wedding invitation page. Open it with a playful entrance, then reveal functions, scratch the date, play a short quiz and RSVP."><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/parisienne@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5/600.css"><style>:root{--bg:#070b1f;--ink:#eef0ff;--muted:#96a0cc;--accent:#f3c6a5;--accent2:#b9d4ff;--card:#8fa6ff12;--line:#b9d4ff30;--r:26px;--script:'Parisienne',cursive;--head:'Playfair Display',serif;--body:'Outfit',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px;overflow:auto}
+#gate.gone{opacity:0;visibility:hidden;transition:opacity .9s .9s,visibility 0s 1.8s}
+.skip{position:fixed;top:14px;right:16px;z-index:60;background:none;border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:6px 14px;cursor:pointer;font:inherit;font-size:12px}
+.hint{color:var(--muted);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+main{position:relative;z-index:2}
+section{max-width:980px;margin:0 auto;padding:90px 22px;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{letter-spacing:.38em;text-transform:uppercase;font-size:12px;color:var(--accent)}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(58px,13vw,140px);line-height:1.15;background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding:0 .1em}
+h1 em{display:block;font-size:.4em;font-style:normal}
+@keyframes shine{to{background-position:200% 0}}
+h2{font-family:var(--head);font-size:clamp(30px,5vw,48px);font-weight:500;margin:6px 0 34px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+.count{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.count div{min-width:76px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.count b{display:block;font-family:var(--head);font-size:32px;font-weight:500}.count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin:6px;padding:13px 28px;border-radius:40px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0005}.btn.ghost{background:none;color:var(--ink)}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.story article{padding:30px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.story svg{width:64px;height:64px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.story h3,.ev h3{font-family:var(--head);font-size:24px;font-weight:600}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;perspective:1200px}
+.ev{height:270px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .8s;background:none;border:0;color:inherit;font:inherit}
+.ev.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:var(--card)}
+.face.b{transform:rotateY(180deg);border-color:var(--accent)}
+.q{font-family:var(--script);font-size:70px;color:var(--accent)}
+.meter{margin-top:20px;color:var(--muted);font-size:14px}
+.scratch{position:relative;width:min(340px,100%);height:170px;margin:0 auto;border-radius:var(--r);overflow:hidden;border:1px solid var(--accent);background:var(--card)}
+.scratch div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font-family:var(--head);font-size:30px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+.quiz button{display:block;width:min(360px,100%);margin:10px auto;padding:13px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.quiz button.ok{border-color:#3fbf7f;background:#3fbf7f33}.quiz button.no{border-color:#e0605a;background:#e0605a33}
+input,textarea,select{width:100%;margin:7px 0;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+option{color:#222}form{max-width:430px;margin:0 auto}
+footer{padding:60px 20px;text-align:center;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+body{background:radial-gradient(ellipse at 20% 10%,#24285e,transparent 55%),radial-gradient(ellipse at 90% 70%,#3a1f4f,transparent 50%),#070b1f;background-attachment:fixed}
+#gate{background:radial-gradient(circle at 50% 40%,#1a2255,#04060f)}
+#sky{width:min(440px,92vw);overflow:visible;transition:transform 1.4s,opacity 1.2s}
+.st{cursor:pointer;outline:none}.st .dot{fill:#6d79b0;transition:fill .3s}.st text{fill:#96a0cc;font-size:10px;text-anchor:middle}
+.st.next .dot{fill:#fff;animation:tw 1s infinite alternate}@keyframes tw{to{filter:drop-shadow(0 0 9px #fff)}}
+.st.on .dot{fill:#f3c6a5;filter:drop-shadow(0 0 7px #f3c6a5)}
+#path{fill:none;stroke:#f3c6a5;stroke-width:1.5;filter:drop-shadow(0 0 4px #f3c6a5)}
+#heart{fill:#f3c6a5;opacity:0;transition:opacity 1s}.opening #heart{opacity:.3}.opening #sky{transform:scale(2.6);opacity:0}
+.face{border-radius:999px 999px 40px 40px;box-shadow:inset 0 -40px 60px #f3c6a518}
+.story article{backdrop-filter:blur(6px)}</style></head><body class="locked"><canvas id="fx"></canvas><div id="gate"><p class="eyebrow">Some things are written in the stars</p>
+<svg id="sky" viewBox="0 0 300 280"><path id="heart" d="M150 250C60 190 30 140 35 100 45 45 120 40 150 90 180 40 255 45 265 100 270 140 240 190 150 250Z"/><polyline id="path"/></svg>
+<p class="hint" id="msg" aria-live="polite">Touch the glowing star to begin</p></div><button class="skip" id="skip">Skip intro</button>
+<main>
+<section class="hero"><p class="eyebrow">Written in the stars</p><h1 id="names"></h1><p id="dateline" class="hint"></p><div class="count" id="count"></div><p class="hint" style="margin-top:44px">Scroll to unfold ↓</p></section>
+<section class="rv"><p class="eyebrow">Our story</p><h2>How two orbits crossed</h2><div class="story">
+<article class="rv"><svg viewBox="0 0 64 64"><path d="M4 24 32 12l28 12-28 12z"/><path d="M16 30v14c8 8 24 8 32 0V30M56 26v18"/></svg><h3>Classmates</h3><p>Two college students, one campus, and no idea what was coming.</p></article>
+<article class="rv"><svg viewBox="0 0 64 64"><path d="M12 22h34v16a17 17 0 0 1-34 0zM46 26h4a7 7 0 0 1 0 14h-5M20 6q-5 6 0 10M32 6q-5 6 0 10"/></svg><h3>Friends</h3><p>Canteen chai, shared notes, and conversations that never quite ended.</p></article>
+<article class="rv"><svg viewBox="0 0 64 64"><circle cx="24" cy="39" r="17"/><circle cx="42" cy="39" r="17"/><path d="m36 10 6-6 6 6-6 9z"/></svg><h3>Forever</h3><p>The best friendship becomes the best decision of their lives.</p></article></div></section>
+<section class="rv"><p class="eyebrow">The celebrations</p><h2>Release each lantern</h2><div class="events" id="events"></div><p class="meter" id="meter"></p></section>
+<section class="rv"><p class="eyebrow">A little secret</p><h2>Scratch to reveal the day</h2><div class="scratch"><div><span id="bigdate"></span><small style="font-size:15px">Save the date</small></div><canvas id="sc" width="340" height="170"></canvas></div><p style="margin-top:12px"><button class="btn ghost" id="reveal">Reveal without scratching</button></p></section>
+<section class="rv quiz"><p class="eyebrow">Play along</p><h2 id="qq"></h2><div id="qa"></div><p class="meter" id="qs" aria-live="polite"></p></section>
+<section class="rv"><p class="eyebrow">The venue</p><h2 id="venue"></h2><a class="btn ghost" id="map" target="_blank" rel="noopener">Open in Maps</a><a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></section>
+<section class="rv"><p class="eyebrow">RSVP</p><h2>Will you be there?</h2><form id="rsvp"><input id="gn" placeholder="Your name" required aria-label="Your name"><select id="gc" aria-label="Guests"><option>Just me</option><option>2 guests</option><option>3 guests</option><option>Whole family</option></select><textarea id="gm" rows="3" placeholder="A blessing for the couple" aria-label="Blessing"></textarea><button class="btn">Send on WhatsApp</button></form><p id="sent" class="meter"></p></section>
+<footer><p style="font-family:var(--script);font-size:40px;color:var(--accent)">Simran &amp; Apoorv</p><p>With love, from both families</p></footer>
+</main>
+<script>const DIR=-1,SHAPE=1;
+const $=s=>document.querySelector(s);
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const CFG={bride:"Simran",groom:"Apoorv",
+ date:"2027-02-02",            // wedding day
+ venue:"Venue to be announced",
+ whatsapp:"",                  // e.g. "9198XXXXXXXX" to receive RSVPs
+ events:[ // sample functions: change names, dates, times
+  {n:"Mehendi",d:"31 January",t:"Time to be announced",x:"Henna, music and laughter"},
+  {n:"Haldi",d:"1 February",t:"Morning",x:"Wear yellow, come ready to get messy"},
+  {n:"Sangeet",d:"1 February",t:"Evening",x:"Bring your best dance moves"},
+  {n:"Wedding",d:"2 February",t:"Time to be announced",x:"The moment we have all waited for"}]};
+/* ================================== */
+const D=new Date(CFG.date+"T00:00:00+05:30");
+const long=D.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+$("#names").innerHTML=CFG.bride+"<em>&amp;</em>"+CFG.groom;
+$("#dateline").textContent=long;$("#bigdate").textContent=D.toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+$("#venue").textContent=CFG.venue;
+$("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.venue);
+const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,""),base=new Date(CFG.date+"T00:00:00Z");
+$("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(CFG.bride+" & "+CFG.groom+" Wedding")+"&dates="+ymd(base)+"/"+ymd(new Date(+base+864e5))+"&location="+encodeURIComponent(CFG.venue);
+function tick(){let s=Math.floor((D-Date.now())/1000);if(s<=0){$("#count").innerHTML="<div><b>♥</b><span>The celebration is here</span></div>";return}
+ $("#count").innerHTML=[["Days",s/86400],["Hours",s/3600%24],["Mins",s/60%60],["Secs",s%60]].map(([l,v])=>`<div><b>${Math.floor(v)}</b><span>${l}</span></div>`).join("")}
+tick();setInterval(tick,1000);
+let found=0;const meter=()=>$("#meter").textContent=found==CFG.events.length?"All revealed. See you there! 🎉":`Tap the cards · ${found} of ${CFG.events.length} revealed`;
+CFG.events.forEach(e=>{const b=document.createElement("button");b.className="ev";b.innerHTML=`<div class="face"><span class="q">?</span><span class="hint">Tap to reveal</span></div><div class="face b"><h3>${e.n}</h3><p>${e.d}</p><p class="hint">${e.t}</p><p>${e.x}</p></div>`;
+ b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;found++;burst(b);chime(520+found*90);meter();if(found==CFG.events.length)burst($("#meter"),160)}b.classList.toggle("open")};$("#events").appendChild(b)});meter();
+/* effects */
+const fx=$("#fx"),g=fx.getContext("2d");let P=[];const size=()=>{fx.width=innerWidth;fx.height=innerHeight};size();addEventListener("resize",size);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function burst(el,n=60){const r=el.getBoundingClientRect();for(let i=0;i<n;i++)P.push({x:r.x+r.width/2,y:r.y+r.height/2,vx:(Math.random()-.5)*11,vy:-Math.random()*10,l:90,s:3+Math.random()*5,c:[css("--accent"),css("--accent2"),"#fff"][i%3],a:Math.random()*6})}
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const amb=Array.from({length:calm?0:34},()=>({x:Math.random(),y:Math.random(),s:1+Math.random()*3,v:.0003+Math.random()*.0009,a:Math.random()*6}));
+(function loop(){g.clearRect(0,0,fx.width,fx.height);
+ amb.forEach(p=>{p.y+=p.v*DIR;p.a+=.015;if(p.y>1)p.y=0;if(p.y<0)p.y=1;g.globalAlpha=.3+.25*Math.sin(p.a*2);g.fillStyle=css("--accent2");g.beginPath();g.ellipse(p.x*fx.width+Math.sin(p.a)*18,p.y*fx.height,p.s*SHAPE,p.s,p.a,0,7);g.fill()});
+ P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.a+=.2;g.globalAlpha=p.l/90;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});requestAnimationFrame(loop)})();
+let AC;function chime(f=660){try{AC=AC||new AudioContext();[1,1.5].forEach((m,i)=>{const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime+i*.09;o.frequency.value=f*m;v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+1)})}catch(e){}}
+/* scratch */
+const sc=$("#sc"),s=sc.getContext("2d");const gr=s.createLinearGradient(0,0,340,170);gr.addColorStop(0,css("--accent"));gr.addColorStop(.5,css("--accent2"));gr.addColorStop(1,css("--accent"));s.fillStyle=gr;s.fillRect(0,0,340,170);s.fillStyle=css("--bg");s.font="600 18px sans-serif";s.textAlign="center";s.fillText("✦ SCRATCH HERE ✦",170,91);
+let down=0,n=0,done=0;function open(){if(done)return;done=1;sc.style.opacity=0;sc.style.pointerEvents="none";burst(sc,120);chime(780)}
+sc.onpointerdown=e=>{down=1;sc.setPointerCapture(e.pointerId)};sc.onpointerup=()=>down=0;
+sc.onpointermove=e=>{if(!down)return;const r=sc.getBoundingClientRect();s.globalCompositeOperation="destination-out";s.beginPath();s.arc((e.clientX-r.x)*340/r.width,(e.clientY-r.y)*170/r.height,22,0,7);s.fill();if(++n>45)open()};
+$("#reveal").onclick=open;
+/* quiz */
+const Q=[["Where did this story begin?",["At college","At a wedding","On a flight"],0],["What were they before the rings?",["Neighbours","Friends","Rivals"],1],["Which date should you block?",["2 January","12 February","2 February"],2]];let qi=0,sco=0;
+function ask(){if(qi==Q.length){$("#qq").textContent=sco==3?"You know them well!":"Thanks for playing!";$("#qa").innerHTML="";$("#qs").textContent=`Score: ${sco} / ${Q.length}`;return}
+ const[q,o,a]=Q[qi];$("#qq").textContent=q;$("#qa").innerHTML="";o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{[...$("#qa").children].forEach((c,j)=>{c.disabled=true;if(j==a)c.className="ok"});if(i==a){sco++;burst(b,40);chime(700)}else b.className="no";setTimeout(()=>{qi++;ask()},1100)};$("#qa").appendChild(b)})}ask();
+$("#rsvp").onsubmit=e=>{e.preventDefault();const m=`Hi! ${$("#gn").value} here (${$("#gc").value}). We will be there for ${CFG.bride} & ${CFG.groom}'s wedding! ${$("#gm").value}`;const u="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(m);burst(e.submitter||$("#sent"),90);$("#sent").innerHTML=`<a class="btn ghost" target="_blank" rel="noopener" href="${u}">Tap to open WhatsApp</a>`;window.open(u,"_blank")};
+/* gate */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.08});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+let opened=0;function enter(){if(opened)return;opened=1;$("#gate").classList.add("opening");$("#skip").remove();chime(440);setTimeout(()=>{$("#gate").classList.add("gone");document.body.classList.remove("locked");scrollTo(0,0);burst($("#names"),180)},600)}
+$("#skip").onclick=enter;
+const pts=[[150,90],[215,52],[265,100],[235,180],[150,250],[65,180],[35,100],[85,52]],words=["Hello","Friends","Chai","Trust","Forever","Home","Love","Yes"],NS="http://www.w3.org/2000/svg";let k=0;const line=[];
+const stars=pts.map(([x,y],i)=>{const a=document.createElementNS(NS,"g");a.setAttribute("class","st");a.setAttribute("tabindex",0);a.setAttribute("role","button");a.setAttribute("aria-label","Star "+(i+1));a.innerHTML=`<circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="6"/><text x="${x}" y="${y-14}"></text>`;$("#sky").appendChild(a);
+ const hit=()=>{if(i!=k)return;a.setAttribute("class","st on");a.querySelector("text").textContent=words[i];line.push(x+","+y);chime(330+i*60);k++;if(k<8)stars[k].setAttribute("class","st next");else{line.push(pts[0].join());$("#msg").textContent="Two names, one constellation";setTimeout(enter,900)}$("#path").setAttribute("points",line.join(" "))};a.onclick=hit;a.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();hit()}};return a});
+stars[0].setAttribute("class","st next");</script></body></html>
